@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apna Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginBox">
+  <div class="wa-header">
+    <h2>💬 Apna Chat</h2>
+    <p>WhatsApp Jaisa</p>
+  </div>
+  <div class="login-card">
+    <input id="user" placeholder="Username">
+    <input id="pass" type="password" placeholder="Password">
+    <button class="wa-btn" onclick="login()">LOGIN</button>
+    <button class="wa-btn2" onclick="register()">+ NEW ACCOUNT BANAO</button>
+    <p id="err"></p>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="mainBox" style="display:none">
+  <div class="wa-header2">
+    <img src="https://i.pravatar.cc/50?img=12" onclick="openProfile()">
+    <div style="flex:1;text-align:left">
+      <b id="myName"></b><br>
+      <small>🟢 Online</small>
+    </div>
+    <button onclick="changeWallpaper()">🎨</button>
+    <button onclick="openProfile()">👤</button>
+    <button onclick="logout()">↪</button>
+  </div>
+
+  <div id="profilePopup" style="display:none">
+    <h3>👤 Meri Profile</h3>
+    <input id="bioInput" placeholder="Bio likho...">
+    <button class="wa-btn" onclick="saveBio()">BIO SAVE</button>
+    <p id="myBioShow"></p>
+    <button onclick="closeProfile()">❌ Band Karo</button>
+  </div>
+
+  <div class="wa-tabs">
+    <button onclick="showTab('chat')">CHATS</button>
+    <button onclick="showTab('friends')">👥 FRIENDS</button>
+    <button onclick="showTab('status')">STATUS</button>
+  </div>
+
+  <div id="tab-chat">
+    <div style="padding:8px;background:#fff;display:flex;gap:5px">
+      <input id="searchUser" placeholder="🔍 User Search Karo...">
+      <button class="wa-btn" style="width:110px" onclick="searchFriend()">SEARCH</button>
+    </div>
+    <div id="searchResult"></div>
+    <h4>Mere Friends - Tap Karke Chat Kholo 👇</h4>
+    <div id="friendsDashboard"></div>
+    <hr>
+    <h4>Group Chat</h4>
+    <div id="msgs"></div>
+    <div class="sendRow">
+      <input id="msgInput" placeholder="Group me message likho...">
+      <button class="sendBtn" onclick="sendMsg()">➤</button>
+    </div>
+  </div>
+
+  <div id="personalChat" style="display:none">
+    <div style="background:#075E54;color:#fff;padding:12px">
+      <button onclick="backToChats()">←</button>
+      <b id="chatWithName"></b>
+      <span id="chatWithStatus"></span>
+    </div>
+    <div id="personalMsgs"></div>
+    <div class="sendRow">
+      <input id="personalInput" placeholder="Personal message likho...">
+      <button class="sendBtn" onclick="sendPersonal()">➤</button>
+    </div>
+  </div>
+
+  <div id="tab-friends" style="display:none">
+    <div class="friendCard">
+      <h3>👥 Friend Request Bhejo</h3>
+      <input id="friendName" placeholder="Username likho">
+      <button class="wa-btn" onclick="sendRequest()">📩 FRIEND REQUEST BHEJO</button>
+    </div>
+    <h4>Aayi Hui Requests</h4>
+    <div id="requestsList"></div>
+    <h4>Mere Friends</h4>
+    <div id="friendsList"></div>
+  </div>
+
+  <div id="tab-status" style="display:none">
+    <div class="friendCard">
+      <input id="statusInput" placeholder="Status likho...">
+      <input type="file" id="statusFile" accept="image/*,video/*">
+      <button class="wa-btn" onclick="addStatus()">📸 STATUS DALO</button>
+    </div>
+    <div id="statusList"></div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
